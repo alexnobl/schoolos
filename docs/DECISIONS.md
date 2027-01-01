@@ -35,3 +35,4 @@ Rules: newest number last. Never edit the text of an old decision, only its stat
 | D-025 | 2027-01-01 | The repository is **public**, `alexnobl/schoolos`, as a showcase. Branch protection is free then. Real data, secrets and names of private people never enter it. Ruflo files stay on the computer | Owner |
 | D-026 | 2027-01-01 | First content: CBSE, class 7, Mathematics, English. The owner gave no board, so this can change until milestone 3 | Default |
 | D-027 | 2027-01-01 | Erasure removes identity and contacts and keeps marks without a name. A lawyer must confirm it | Accepted |
+| D-028 | 2027-01-01 | The prototype shows the **whole plan**, not only the learning loop: platform, school office, daily work, online test, report cards, reports, assistants and register scan. Assistant answers and scans are samples without AI. It stays a prototype: no requirement becomes Done because of it | Owner |

@@ -1,10 +1,10 @@
 # Status
 
 <!-- NOW:START (the session hook shows this part) -->
-**Milestone:** 0 Design. All documents and the prototype are written. The owner answered the 7 questions on 2027-01-01 (D-023 to D-027).
+**Milestone:** 0 Design. All documents and the prototype are written. The owner answered the 7 questions on 2027-01-01 (D-023 to D-027). The prototype now shows every area of the plan (D-028).
 **State:** STOP GATE. Waiting for the owner's words "milestone 0 approved". No product code may be written before that.
-**Next step:** sign in `alexnobl` and publish the repository (`docs/GITHUB_SETUP.md`), then milestone 1, slice 1 (`docs/MILESTONE_1.md`).
-**Blocked by the owner:** approval of milestone 0, sign-in of GitHub account `alexnobl`.
+**Next step:** the owner tries the full prototype and approves milestone 0. Then milestone 1, slice 1 (`docs/MILESTONE_1.md`).
+**Blocked by the owner:** approval of milestone 0.
 **Updated:** 2027-01-01
 <!-- NOW:END -->
 
@@ -28,7 +28,7 @@
 | R-0.08 | CLAUDE, AGENTS, STATUS, DECISIONS | 22.8 | Done | Local commit, waits for approval |
 | R-0.09 | Milestone 1 plan | 22.9 | Done | Local commit, waits for approval |
 | R-0.10 | GitHub setup commands | 22.10 | Done | Local commit, waits for approval |
-| R-0.11 | Prototype of the core loop (asked by the owner) | D-002 | Done | Local commit, waits for approval |
+| R-0.11 | Prototype of the core loop and of every area (asked by the owner) | D-002, D-028 | Done | Local commit, waits for approval |
 | R-0.12 | Lessons in simple English (asked by the owner) | D-006 | Done | Local commit, waits for approval |
 
 ## Milestone 1 Foundation

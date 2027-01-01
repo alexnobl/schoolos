@@ -4,6 +4,8 @@
 
 **[Open the live prototype](https://alexnobl.github.io/schoolos/prototype/)** and follow the seven steps under *Learn → The loop*.
 
+![School office](docs/images/office.webp)
+
 ![Teacher enters marks for each question](docs/images/marks.webp)
 
 | Students type marks, the teacher checks one total | The student gets cards with a reason |
@@ -12,7 +14,7 @@
 
 ## Status
 
-**Design phase.** The prototype runs in the browser with real calculations and invented data. There is no server, no sign-in and no AI yet. The list of all requirements and their real state is in [docs/STATUS.md](docs/STATUS.md).
+**Design phase.** The prototype runs in the browser with real calculations and invented data. It has five sides: platform, school office, teacher, student and parent. What one person does appears on the other sides. There is no server, no sign-in and no AI yet: assistant answers and scans are samples. The list of all requirements and their real state is in [docs/STATUS.md](docs/STATUS.md).
 
 ## What is interesting here
 

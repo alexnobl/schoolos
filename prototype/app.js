@@ -59,7 +59,7 @@ const NAV = {
 };
 
 PAGES['learn/loop'] = () => {
-  const ev = evidence('s1', 'family'), prac = S.practice.some(e => e.student === 's1'), pub = S.status === 'PUBLISHED', fin = S.status !== 'MARKS_OPEN';
+  const ev = evidence('s1', 'family'), prac = S.practice.some(e => e.student === 's1' && e.source === 'practice'), pub = S.status === 'PUBLISHED', fin = S.status !== 'MARKS_OPEN';
   const sc = Engine.topicScores(PAPER.sections, S.marks.s1).fractions, m = Engine.mastery(ev, 'fractions');
   const steps = [
     ['Topics are checked', 'A teacher confirms the topic tree. Nothing is taken from AI without a check.', true, 'teacher/topics'],
@@ -72,7 +72,8 @@ PAGES['learn/loop'] = () => {
   const next = steps.findIndex(s => !s[2]);
   return head('One loop is the heart of SchoolOS', 'Follow the seven steps. The screens and numbers react to what you do.', btn('Start again', 'reset', 'rotate-ccw'))
     + card('', `<ol class="loop">${steps.map((s, i) => `<li class="${s[2] ? 'ok' : i === next ? 'now' : ''}"><span class="num">${s[2] ? I('check', 16) : i + 1}</span><div class="x"><b>${esc(s[0])}</b><small>${esc(s[1])}</small></div>${pill(s[2] ? 'Done' : i === next ? 'Do this now' : 'Later', s[2] ? 'gr' : i === next ? 'am' : '')}${btn('Open', 'go|' + s[3], 'arrow-right', i === next ? 'p s' : 's')}</li>`).join('')}</ol>`)
-    + `<div class="g">${card('What is real in this prototype', '<p>The calculations, the marks rules, the permission rules and the recommendations. They run in <code>engine.js</code> and <code>policy.js</code>, and automated tests check them.</p>')}${card('What is not real yet', '<p>There is no server, no sign-in, no database and no AI. The children are invented. Your changes stay only in this browser.</p>')}</div>`;
+    + card('The whole school system', '<p>The loop is the heart. Around it are the school office, attendance, homework, messages, online tests, report cards and assistants.</p><div class="row">' + btn('See every feature', 'go|learn/features', 'layout-grid', 'p') + btn('Open the school office', 'go|principal/home', 'landmark') + '</div>')
+    + `<div class="g">${card('What is real in this prototype', '<p>The calculations, the marks rules, the permission rules and the recommendations. They run in <code>engine.js</code> and <code>policy.js</code>, and automated tests check them.</p>')}${card('What is not real yet', '<p>There is no server, no sign-in, no database and no AI. Scans, costs and assistant answers are samples. The children are invented. Your changes stay only in this browser.</p>')}</div>`;
 };
 PAGES['learn/phases'] = () => head('All 11 phases', 'We build in this order. Each phase ends with a demo and your approval.')
   + PHASES.map(([n, what, reason, words, test], i) => `<details class="card ph" ${i ? '' : 'open'}><summary><span class="num">${i}</span><span class="x"><b>${esc(n)}</b><small>${esc(what)}</small></span>${pill(i ? 'Pending' : 'Waiting for your approval', i ? '' : 'am')}</summary><dl><dt>Why now</dt><dd>${esc(reason)}</dd><dt>New words</dt><dd><ul>${words.map(w => `<li>${esc(w)}</li>`).join('')}</ul></dd><dt>How we know it works</dt><dd>${esc(test)}</dd></dl></details>`).join('')
@@ -80,7 +81,7 @@ PAGES['learn/phases'] = () => head('All 11 phases', 'We build in this order. Eac
 PAGES['learn/maths'] = () => {
   const ev = evidence('s1', 'staff'), t = ui.topic || 'fractions', m = Engine.mastery(ev, t);
   const chips = `<div class="chips" role="group" aria-label="Topic">${TOPICS.filter(x => S.taught[x.id]).map(x => `<button type="button" class="${x.id === t ? 'on' : ''}" aria-pressed="${x.id === t}" data-a="topic|${x.id}">${esc(x.name)}</button>`).join('')}</div>`;
-  const steps = m.history.map((h, i) => `<div class="calc"><h3>${h.occasion.startsWith('exam') ? 'Unit test 1' : 'Practice session'}</h3>${i ? `<p>Between two sittings a student learns a little. So we first move the estimate up by 10% of the missing part: ${m.history[i - 1].after.toFixed(3)} becomes <b>${h.before.toFixed(3)}</b>.</p>` : `<p>We start at <b>${h.before.toFixed(3)}</b>. This is only a starting point and nobody sees it.</p>`}${table(['Question', 'Score', 'Weight', 'Lucky guess'], h.items.map(e => tr(esc(e.question.replace(/^.*-p/, 'practice ').toUpperCase()), pct(e.s), fmt(e.w), pct(e.g))))}<p>After these answers the estimate is <b>${h.after.toFixed(3)}</b>.</p></div>`).join('');
+  const steps = m.history.map((h, i) => `<div class="calc"><h3>${h.occasion.startsWith('exam') ? 'Unit test 1' : h.occasion.startsWith('online') ? 'Online test' : h.occasion.startsWith('homework') ? 'Homework' : 'Practice session'}</h3>${i ? `<p>Between two sittings a student learns a little. So we first move the estimate up by 10% of the missing part: ${m.history[i - 1].after.toFixed(3)} becomes <b>${h.before.toFixed(3)}</b>.</p>` : `<p>We start at <b>${h.before.toFixed(3)}</b>. This is only a starting point and nobody sees it.</p>`}${table(['Question', 'Score', 'Weight', 'Lucky guess'], h.items.map(e => tr(esc(e.question.replace(/^.*-p/, 'practice ').toUpperCase()), pct(e.s), fmt(e.w), pct(e.g))))}<p>After these answers the estimate is <b>${h.after.toFixed(3)}</b>.</p></div>`).join('');
   return head('The maths, step by step', 'Asha’s real calculation. It is plain arithmetic, with no AI, so we can test it and explain it to a parent.')
     + card('Choose a topic', chips) + card(topicName(t), m.history.length ? steps + `<div class="row">${pill(...STATE[m.state])}<span>${m.state === 'ESTIMATED' ? `Enough evidence (weight ${fmt(m.weight)}, ${m.occasions} sittings). We may show ${pct(m.p)}.` : `Weight ${fmt(m.weight)} of 3 and ${m.occasions} of 2 sittings. We show no percentage yet.`}</span></div>` : `<p>There is no evidence yet. ${visible('staff') ? 'Practise this topic as Asha.' : 'Finalize the marks as the teacher first.'} No evidence is not the same as weak.</p>`)
     + why('The formula has a name: Bayesian Knowledge Tracing. A good answer moves the estimate up, a poor one moves it down. A lucky guess counts less, so four-option practice proves less than a written exam answer.');
@@ -96,7 +97,7 @@ PAGES['teacher/home'] = () => {
   return head('Good morning, Meera', 'Thursday, 10 December 2026 · Green Valley School · Year 2026-27')
     + card('Do this now', (open ? li('clipboard-check', p ? `${p} marks are missing in Unit test 1` : 'Unit test 1 is ready to finalize', '7A Maths · 8 students · 7 questions', btn('Enter marks', 'go|teacher/marks', '', 'p'), 'am') : li('check', 'Unit test 1 is finalized', S.status === 'PUBLISHED' ? 'Families can see it.' : 'The principal can publish it now.', btn('See topic results', 'go|teacher/analysis'), 'gr'))
       + li('book-open', 'Today’s topic: Simple equations', S.taught.equations ? 'Marked as taught.' : 'Next in your plan. Mark it as taught after the lesson.', btn('Open topics', 'go|teacher/topics')))
-    + note('Attendance, homework and messages come in phase 6. They are not available yet.');
+    + card('Also today', li('calendar-check', 'Attendance of 7A', S.o.reg['7A'].state === 'OPEN' ? 'Not sent yet' : 'Sent', btn('Open', 'go|teacher/attendance')) + li('notebook-pen', 'Homework', `${S.o.hw.flatMap(h => Object.values(h.subs)).filter(s => s.state === 'SENT').length} to review`, btn('Open', 'go|teacher/homework')) + li('messages-square', 'Messages and leave', `${badges()['teacher/messages']} waiting`, btn('Open', 'go|teacher/messages')));
 };
 PAGES['teacher/topics'] = () => {
   const units = [...new Set(TOPICS.map(t => t.unit))], taught = topics().filter(t => t.taught).length;
@@ -138,7 +139,7 @@ PAGES['student/type'] = () => {
     + why('This saves the teacher a lot of typing. It is safe, because typed marks are only a proposal: nothing counts before the teacher accepts it. In this sample, the paper of Asha has 3, 4, 2, 3, 3, 3 and N.');
 };
 PAGES['teacher/marks'] = () => {
-  const lock = S.status !== 'MARKS_OPEN', k = kid(ui.kid), i = KIDS.indexOf(k);
+  const lock = S.status !== 'MARKS_OPEN' || S.o.closed, k = kid(ui.kid), i = KIDS.indexOf(k);
   const rows = KIDS.filter(x => !ui.filter || (!S.absent[x.id] && (totalOf(x.id).pending || KEYBAD(x.id))));
   const grid = rows.length ? table(['Student', ...QS.map(q => 'Q' + q.id.slice(1)), 'Total', 'State', ''], [
     `<tr class="sub"><td><small>Topic and<br>most marks</small></td>${QS.map(q => `<td><small>${q.topics.map(t => esc(topicName(t.topic))).join(' + ')}<br>${q.max}${PAPER.sections[1].questions.includes(q) ? ' · 1 of 2' : ''}</small></td>`).join('')}<td></td><td></td><td></td></tr>`,
@@ -220,7 +221,7 @@ const go = h => { if (location.hash === '#' + h) draw(); else location.hash = h;
 const flip = (o, id, t) => { const a = o[id] ||= []; const i = a.indexOf(t); if (i < 0) a.push(t); else a.splice(i, 1); };
 const A = {
   go, reset() { const d = $('#dlg'); d.innerHTML = `<div class="dl"><h2>Start again?</h2><p>All marks, practice and corrections go back to the first sample.</p><div class="ft">${btn('Cancel', 'close')}${btn('Start again', 'wipe', 'rotate-ccw', 'p')}</div></div>`; d.showModal(); },
-  close() { $('#dlg').close(); }, wipe() { S = seed(); ui = { grid: 'class', kid: 's1', session: null, filter: false }; save('Back to the first sample'); $('#dlg').close(); go('learn/loop'); },
+  close() { $('#dlg').close(); }, wipe() { S = seed(); ui = { grid: 'class', kid: 's1', session: null, filter: false }; save('Back to the first sample'); $('#dlg').close(); $('#dlg').className = ''; go('learn/loop'); },
   theme() { const d = document.documentElement, n = d.dataset.theme === 'dark' ? 'light' : 'dark'; d.dataset.theme = n; store.set(KEY + '-theme', n); draw(); },
   menu() { const o = $('#side').classList.toggle('open'); $('#menu').setAttribute('aria-expanded', o); }, topic(t) { ui.topic = t; draw(); }, maths(t) { ui.session = null; ui.topic = t; go('learn/maths'); },
   taught(t) { S.taught[t] = !S.taught[t]; save(); draw(); }, view(v) { ui.grid = v; draw(); }, one(id) { ui.kid = id; ui.grid = 'one'; draw(); }, filter() { ui.filter = !ui.filter; draw(); },
@@ -250,7 +251,7 @@ const A = {
   explain(t) { const x = TOPICS.find(y => y.id === t), d = $('#dlg'); d.innerHTML = `<div class="dl"><h2>${esc(x.name)}</h2>${pic(t)}<p>${esc(x.say)}</p><small>From the textbook, page ${x.page}. In phase 8 an assistant can explain more, always with the page number.</small><div class="ft">${btn('Close', 'close')}</div></div>`; d.showModal(); },
   hint() { ui.session.hint = true; draw(); },
   pick(i) { const s = ui.session, q = BANK.filter(q => q.topic === s.topic)[s.i]; if (s.pick != null) return; s.pick = +i; const ok = s.pick === q.right, first = !S.seen[q.id]; s.right += ok; s.fresh += first; S.practice.push({ student: 's1', topic: q.topic, question: q.id, s: ok ? 1 : 0, w: first ? Engine.CFG.sourceWeight.practice : 0, g: Engine.guess(q), occasion: s.id, date: TODAY, source: 'practice' }); S.seen[q.id] = true; save(); draw(); },
-  nextq() { const s = ui.session; s.i++; s.pick = null; s.hint = false; draw(); }, leave(d) { if (d) S.done[ui.session.topic] = true; ui.session = null; save(); draw(); }, day() { S.done = {}; save(); draw(); },
+  nextq() { const s = ui.session; s.i++; s.pick = null; s.hint = false; draw(); }, leave(d) { if (d) S.done[ui.session.topic] = true; ui.session = null; save(); draw(); },
 };
 
 // ---- Marks grid: typing, moving, pasting
@@ -262,7 +263,7 @@ function setCell(s, q, raw) {
   return '';
 }
 document.addEventListener('input', e => {
-  const c = e.target; if (!c.dataset?.q || S.status !== 'MARKS_OPEN') return;
+  const c = e.target; if (!c.dataset?.q || S.status !== 'MARKS_OPEN' || S.o.closed) return;
   const r = setCell(c.dataset.s, c.dataset.q, c.value);
   if (r === 'absent') { save(`${kid(c.dataset.s).name} is marked absent.`); return draw(); }
   c.classList.toggle('bad', !!r); r ? c.setAttribute('aria-invalid', 'true') : c.removeAttribute('aria-invalid'); $('#err').textContent = r ? `${kid(c.dataset.s).name}, question ${c.dataset.q.slice(1)}: ${r}` : '';
@@ -291,17 +292,20 @@ document.addEventListener('submit', e => {
   if (S.corrections.some(c => c.s === s && c.q === q && c.status === 'Waiting')) return say('A correction for this mark is already waiting.');
   S.corrections.unshift({ id: 'c' + (++S.seq), s, q, old: m.mark, new: r.mark, reason, status: 'Waiting' }); log('Teacher', `Requested a correction: ${kid(s).name}, question ${q.slice(1)}, ${fmt(m.mark)} → ${fmt(r.mark)}. Reason: ${reason}`); save('Sent to the principal'); draw();
 });
-document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const [n, ...a] = b.dataset.a.split('|'); A[n](...a); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const [n, ...a] = b.dataset.a.split('|'), no = stopped(n); if (no) return toast(no); A[n](...a); });
 
 let last = '';
 function draw() {
   let h = location.hash.slice(1); if (!PAGES[h]) h = 'learn/loop'; const [side, page] = h.split('/'), n = NAV[side], dark = document.documentElement.dataset.theme === 'dark', wait = { 'principal/home': (S.status === 'FINALIZED') + S.corrections.filter(c => c.status === 'Waiting').length, 'teacher/marks': S.status === 'MARKS_OPEN' ? pendingAll() : 0 };
+  for (const [k, v] of Object.entries(badges())) wait[k] = (wait[k] || 0) + v;
+  TOPICS.forEach(t => { const c = CHAPTERS.find(c => S.o.book.map[c.id] === t.id); t.page = c ? c['p' + S.o.book.ed] : 'not linked'; });
   if (side !== 'student') ui.session = null;
   const foc = document.activeElement?.dataset?.a;
   $('#bar').innerHTML = `<button type="button" id="menu" class="ib" data-a="menu" aria-label="Menu" aria-expanded="false" aria-controls="side">${I('menu')}</button><span class="tag">Prototype, invented data</span><nav class="sides" aria-label="Sides">${Object.entries(NAV).map(([k, v]) => `<button type="button" class="${k === side ? 'on' : ''}" ${k === side ? 'aria-current="true"' : ''} data-a="go|${k}/${v[3][0][0]}">${I(v[1], 17)}${v[0]}</button>`).join('')}</nav><button type="button" class="ib" data-a="theme" aria-label="${dark ? 'Use light colours' : 'Use dark colours'}">${I(dark ? 'sun' : 'moon')}</button>`;
-  $('#side').innerHTML = `<div class="logo"><span class="disc">${I('school', 20)}</span><div><b>SchoolOS</b><small>${esc(n[2])}</small></div></div><nav aria-label="${n[0]} pages">${n[3].map(([p, l, i]) => `<button type="button" class="${p === page ? 'on' : ''}" ${p === page ? 'aria-current="page"' : ''} data-a="go|${side}/${p}">${I(i)}${esc(l)}${wait[side + '/' + p] ? `<em>${wait[side + '/' + p]}</em>` : ''}</button>`).join('')}</nav>`;
-  $('#side').classList.remove('open'); $('#page').innerHTML = PAGES[h](); document.title = `${n[3].find(x => x[0] === page)[1]} · SchoolOS prototype`;
+  $('#side').innerHTML = `<div class="logo"><span class="disc">${I('school', 20)}</span><div><b>SchoolOS</b><small>${esc(n[2])}</small></div></div><nav aria-label="${n[0]} pages">${n[3].map(x => typeof x === 'string' ? `<h3>${x}</h3>` : (([p, l, i]) => `<button type="button" class="${p === page ? 'on' : ''}" ${p === page ? 'aria-current="page"' : ''} data-a="go|${side}/${p}">${I(i)}${esc(l)}${wait[side + '/' + p] ? `<em>${wait[side + '/' + p]}</em>` : ''}</button>`)(x)).join('')}</nav>`;
+  const tab = $('.sides .on'); if (tab) $('.sides').scrollLeft = tab.offsetLeft - $('.sides').offsetLeft - 20;
+  $('#side').classList.remove('open'); $('#page').innerHTML = PAGES[h]() + (PHASE(h) ? `<small class="phase">Sample screen. The real one is built in phase ${PHASE(h)}: ${esc(PHASES[PHASE(h)][0])}.</small>` : ''); document.title = `${n[3].find(x => x[0] === page)[1]} · SchoolOS prototype`;
   if (h !== last) { $('#main').scrollTop = 0; if (last) $('#main').focus({ preventScroll: true }); last = h; } else if (foc) [...document.querySelectorAll('[data-a]')].find(x => x.dataset.a === foc)?.focus({ preventScroll: true });
 }
 document.documentElement.dataset.theme = store.get(KEY + '-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-addEventListener('hashchange', draw); draw();
+

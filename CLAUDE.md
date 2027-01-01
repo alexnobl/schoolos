@@ -59,7 +59,7 @@ There is no `make` on this Windows computer yet. Milestone 1, slice 1 solves it.
 | Safety | `docs/SECURITY.md`, `docs/PRIVACY.md` |
 | Next work | `docs/MILESTONE_1.md`, `docs/GITHUB_SETUP.md`, `docs/VERSIONS.md` |
 | Lessons for the owner | `docs/learn/` |
-| Prototype | `prototype/engine.js` (calculations), `policy.js` (permissions), `app.js` (screens) |
+| Prototype | `prototype/engine.js` (calculations), `office.js` (school rules), `policy.js` (permissions), `app.js` (loop screens), `school.js` (all other screens) |
 
 ## Ask first
 

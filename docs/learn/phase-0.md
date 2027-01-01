@@ -18,7 +18,7 @@ We decided on paper what we build, how the data is stored, who may do what, and 
 | Safety | Attacks, rights, children's privacy | `docs/SECURITY.md`, `docs/PRIVACY.md` |
 | The reasons | 10 short decision notes | `docs/adr/` |
 | The memory | Where we are, and what comes next | `docs/STATUS.md`, `CLAUDE.md` |
-| The prototype | The core loop, to touch and to learn | `prototype/` |
+| The prototype | The whole plan, to touch and to learn | `prototype/` |
 
 ## 3. How the project remembers
 
@@ -53,10 +53,20 @@ We tested the third wall on a real PostgreSQL. It works. The test also showed th
 2. **Teacher → Enter marks.** Press *Finalize marks*. It refuses and jumps to the first missing mark (Farhan, question 4).
 3. Type `6`. The cell gets red. Type `2.3`. Red again. Now type `2`, `3`, `2` and `N` for the four missing cells.
 4. Press *Finalize marks*. Look at **Parent**. Still nothing. Why?
-5. **Principal → Publish.** Look at **Parent** again.
+5. **School office → Overview → Publish.** Look at **Parent** again.
 6. **Student:** practise Fractions. Get all three right, then press *See the maths*.
 7. **Learn → The loop → Start again.** Then **Teacher → Enter marks → Students too**. Be Asha, type 3, 4, 2, 3, 3, 3, N and send. Back at the teacher, type 18 as the paper total and accept. What about Farhan?
 8. Finalize, then **Teacher → Corrections:** change question 1 of Asha to 4.5 with a reason. Approve it as the principal. What changed on the student's side?
+
+**One day in the school (15 minutes):**
+
+1. **Parent → Attendance and leave:** ask for leave for 10 December.
+2. **Teacher → Messages and leave:** approve it. Open **Attendance**. What does the register already show?
+3. Press *Send attendance* too early. What does the system refuse, and why?
+4. **School office → Import a list:** check the sample list. Which lines are wrong?
+5. **School office → Teachers and staff:** close the access of the only principal. What happens?
+6. **Teacher → Online tests:** open the test. Write it as the student. Who marks question 5?
+7. **Learn → Every feature** shows all areas and the phase in which each one is built for real.
 
 ## 7. Quiz
 

@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Screen check</title><p id="r">Checking</p>
 <script>
-// Runs browser-check.js at phone and desktop size. Open http://localhost:4173/tests/screens.html
-(async () => { const src = (await (await fetch('browser-check.js')).text()).replace(/^\/\/.*\n/, ''), all = [];
+// Runs browser-check.js and office-check.js at phone and desktop size. Open http://localhost:4173/tests/screens.html
+(async () => { const src = await Promise.all(['browser-check.js', 'office-check.js'].map(async n => [n, (await (await fetch(n)).text()).replace(/^\/\/.*\n/, '')])), all = [];
   for (const [w, h] of [[360, 740], [1366, 850]]) { const f = document.createElement('iframe'); f.style.cssText = `width:${w}px;height:${h}px;border:0`; f.src = '../prototype/index.html'; document.body.append(f); await new Promise(r => f.onload = r);
-    try { const x = await f.contentWindow.eval('(' + src + ')()'); all.push({ width: w, passed: x.passed, failed: x.failed }); } catch (e) { all.push({ width: w, failed: ['stopped: ' + e.message] }); } }
+    for (const [n, c] of src) try { const x = await f.contentWindow.eval('(' + c + ')()'); all.push({ test: n, width: w, passed: x.passed, failed: x.failed }); } catch (e) { all.push({ test: n, width: w, failed: ['stopped: ' + e.message] }); } }
   window.result = all; r.textContent = JSON.stringify(all, null, 1); })();
 </script></html>
