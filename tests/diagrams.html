@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Diagram check</title><p id="r">Checking</p><div id="d"></div>
+<script type="module">
+// Draws every Mermaid diagram of the design documents. Needs internet for the Mermaid library.
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({ startOnLoad: false }); const out = []; let n = 0;
+for (const f of ['ARCHITECTURE', 'ERD', 'STATE_MACHINES']) { const t = (await (await fetch('/docs/' + f + '.md')).text()).replace(/\r/g, '');
+  for (const [, code] of t.matchAll(/```mermaid\n([\s\S]*?)```/g)) { n++; try { const { svg } = await mermaid.render('m' + n, code); d.insertAdjacentHTML('beforeend', svg); } catch (e) { out.push(f + ' diagram ' + n + ': ' + e.message.slice(0, 200)); } } }
+if (!n) out.push('No diagram found: is the docs folder served?'); window.result = { diagrams: n, problems: out }; r.textContent = JSON.stringify(window.result);
+</script></html>

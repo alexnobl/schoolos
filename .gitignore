@@ -1,0 +1,42 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Local Claude Code overrides for one person
+.claude/settings.local.json
+
+# Ruflo local runtime, memory and databases (may hold personal or child data)
+.swarm/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.claude-flow/data/
+.claude-flow/logs/
+.claude-flow/sessions/
+.claude-flow/neural/
+.claude-flow/console/
+.claude-flow/metrics/
+.claude-flow/learning/
+.claude-flow/security/
+*.log
+*.tmp
+
+# Dependencies and build output (for later stages)
+node_modules/
+dist/
+build/
+
+# Ruflo local secrets and runtime data
+.env.local
+.env.*.local
+
+# Local tools, not part of the public project
+.claude/
+.claude-flow/
+.mcp.json
